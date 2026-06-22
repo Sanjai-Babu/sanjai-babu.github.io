@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjaibabu P — Data Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --bg2: #f5f5f3;
+      --bg3: #eeede9;
+      --text: #1a1a18;
+      --text2: #5f5e5a;
+      --text3: #888780;
+      --border: rgba(0,0,0,0.12);
+      --border2: rgba(0,0,0,0.2);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --blue-bg: #e6f1fb;
+      --blue-text: #0c447c;
+      --purple-bg: #eeedfe;
+      --purple-text: #3c3489;
+      --teal-bg: #e1f5ee;
+      --teal-text: #085041;
+      --amber-bg: #faeeda;
+      --amber-text: #633806;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1a;
+        --bg2: #242422;
+        --bg3: #2c2c2a;
+        --text: #f0efe8;
+        --text2: #b4b2a9;
+        --text3: #888780;
+        --border: rgba(255,255,255,0.1);
+        --border2: rgba(255,255,255,0.2);
+        --blue-bg: #042c53;
+        --blue-text: #b5d4f4;
+        --purple-bg: #26215c;
+        --purple-text: #cecbf6;
+        --teal-bg: #04342c;
+        --teal-text: #9fe1cb;
+        --amber-bg: #412402;
+        --amber-text: #fac775;
+      }
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg3);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: var(--bg2);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .hero h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+    .hero .sub { font-size: 14px; color: var(--text2); margin-bottom: 12px; line-height: 1.6; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .links a {
+      font-size: 13px; color: var(--blue-text); text-decoration: none;
+      display: flex; align-items: center; gap: 4px;
+      border: 0.5px solid var(--border); border-radius: var(--radius-md);
+      padding: 4px 10px; background: var(--bg);
+      transition: background 0.15s;
+    }
+    .links a:hover { background: var(--bg3); }
+    .section { margin-bottom: 1.5rem; }
+    .section-title {
+      font-size: 11px; font-weight: 600; color: var(--text3);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.75rem; padding-bottom: 6px;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .about-text { font-size: 14px; color: var(--text2); line-height: 1.8; }
+    .card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-size: 15px; font-weight: 500; }
+    .card-sub { font-size: 13px; color: var(--text2); }
+    .badge {
+      font-size: 11px; padding: 3px 10px; border-radius: 20px;
+      white-space: nowrap; flex-shrink: 0; font-weight: 500;
+    }
+    .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+    .badge-teal   { background: var(--teal-bg);   color: var(--teal-text); }
+    .badge-amber  { background: var(--amber-bg);  color: var(--amber-text); }
+    .badge-blue   { background: var(--blue-bg);   color: var(--blue-text); }
+    ul.bullets { padding-left: 1rem; margin-top: 6px; }
+    ul.bullets li { font-size: 13px; color: var(--text2); margin-bottom: 3px; line-height: 1.6; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .skill-card { background: var(--bg2); border-radius: var(--radius-md); padding: 0.75rem 1rem; }
+    .skill-label { font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 12px; padding: 3px 8px; border-radius: var(--radius-md);
+      background: var(--bg); border: 0.5px solid var(--border); color: var(--text);
+    }
+    .proj-tags { margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .edu-block { padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+    .edu-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .edu-name { font-size: 14px; font-weight: 500; }
+    .edu-year { font-size: 12px; color: var(--text3); white-space: nowrap; }
+    .edu-deg { font-size: 13px; color: var(--text2); }
+    .cert-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 0.5px solid var(--border); }
+    .cert-row:last-child { border-bottom: none; }
+    .cert-row i { font-size: 16px; color: var(--blue-text); margin-top: 2px; flex-shrink: 0; }
+    .cert-name { font-size: 13px; }
+    .cert-date { font-size: 12px; color: var(--text3); }
+    @media (max-width: 520px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+      .card-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="avatar">SB</div>
+    <div>
+      <h1>Sanjaibabu P</h1>
+      <p class="sub">Aspiring Data Analyst · Python · SQL · Power BI<br>B.Tech Information Technology, Meenakshi Sundararajan Engineering College</p>
+      <div class="links">
+        <a href="mailto:sanjai6802@gmail.com"><i class="ti ti-mail"></i> sanjai6802@gmail.com</a>
+        <a href="tel:7550258967"><i class="ti ti-phone"></i> 7550258967</a>
+        <a href="https://github.com/Sanjai-Babu" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/sanjai-babu/" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">About</div>
+    <p class="about-text">Aspiring Data Analyst with a strong foundation in Python, SQL, Power BI, and data analytics. Passionate about transforming raw data into meaningful insights through cleaning, visualization, and statistical analysis. Seeking opportunities to apply analytical and problem-solving skills to support business growth and innovation.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-label">Languages</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Web</div>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Data & Analytics</div>
+        <div class="tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Excel</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Database</div>
+        <div class="tags"><span class="tag">SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Tools</div>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Jupyter</span><span class="tag">VS Code</span><span class="tag">GitHub</span><span class="tag">MS Office</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Projects</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Customer Shopping Behavior Analysis</div>
+          <div class="card-sub">Data cleaning, EDA, and interactive Power BI dashboard</div>
+        </div>
+        <span class="badge badge-blue">Data Analytics</span>
+      </div>
+      <ul class="bullets">
+        <li>Analyzed customer demographics, purchase patterns, categories, and payment preferences using SQL</li>
+        <li>Built an interactive Power BI dashboard with KPIs, sales trends, and customer insights</li>
+      </ul>
+      <div class="proj-tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Smart Greenhouse Monitoring System</div>
+          <div class="card-sub">AI-based environmental monitoring with automated controls</div>
+        </div>
+        <span class="badge badge-teal">AI / IoT</span>
+      </div>
+      <ul class="bullets">
+        <li>Designed system to monitor environmental conditions and automate controls</li>
+        <li>Improved crop efficiency and reduced manual intervention using Whisper API</li>
+      </ul>
+      <div class="proj-tags"><span class="tag">Whisper API</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">HTML</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">AI-Driven Virtual Interview Platform</div>
+          <div class="card-sub">Real-time interview simulation with NLP and speech analytics</div>
+        </div>
+        <span class="badge badge-purple">AI / NLP</span>
+      </div>
+      <ul class="bullets">
+        <li>Used NLP for resume parsing and dynamic question generation</li>
+        <li>Integrated speech analytics to evaluate communication and confidence</li>
+      </ul>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Gemini API</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Experience</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Data Science Intern — Vulture Management</div>
+          <div class="card-sub">Jan 2026 – Mar 2026</div>
+        </div>
+        <span class="badge badge-purple">Internship</span>
+      </div>
+      <ul class="bullets">
+        <li>Developed ML models to forecast movie rating prediction and classify data</li>
+        <li>Used Python, Pandas, Scikit-learn, and Matplotlib throughout</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Web Development Intern — DLK Career</div>
+          <div class="card-sub">Feb 2024</div>
+        </div>
+        <span class="badge badge-teal">Internship</span>
+      </div>
+      <ul class="bullets">
+        <li>Designed and built responsive web pages to improve user experience and visual appeal</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Assembly Line In-Charge — Lucas TVS</div>
+          <div class="card-sub">2021 – 2023 · 2 years</div>
+        </div>
+        <span class="badge badge-amber">Full-time</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="card">
+      <div class="edu-block">
+        <div class="edu-row"><span class="edu-name">Meenakshi Sundararajan Engineering College</span><span class="edu-year">2023–2026</span></div>
+        <div class="edu-deg">B.Tech — Information Technology</div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-row"><span class="edu-name">V. Ramakrishna Polytechnic College</span><span class="edu-year">2018–2021</span></div>
+        <div class="edu-deg">Diploma</div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-row"><span class="edu-name">Angels Babyland Matric Hr Sec School</span><span class="edu-year">2017–2018</span></div>
+        <div class="edu-deg">HSC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Certifications</div>
+    <div class="card">
+      <div class="cert-row"><i class="ti ti-certificate"></i><div><div class="cert-name">Tata Group Data Analytics Virtual Internship</div><div class="cert-date">Issued June 2025</div></div></div>
+      <div class="cert-row"><i class="ti ti-certificate"></i><div><div class="cert-name">Google Play Store Listing Certificate — Google Play Academy</div><div class="cert-date">Issued March 2025</div></div></div>
+      <div class="cert-row"><i class="ti ti-certificate"></i><div><div class="cert-name">Python: Build a X/Twitter Chatbot — Udemy</div><div class="cert-date">Issued Oct 2025</div></div></div>
+      <div class="cert-row"><i class="ti ti-certificate"></i><div><div class="cert-name">AI Fluency Training — Naan Mudhalvan × Microsoft</div><div class="cert-date">Issued Dec 2023</div></div></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
